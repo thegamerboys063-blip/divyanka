@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Divyanka — Programmer and Web Developer. Explore my skills, projects and journey.">
+<meta name="theme-color" content="#fff7fa">
+<title>Divyanka | Programmer &amp; Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#e85b98;--pink2:#bd4f91;--ink:#382638;--muted:#806d7a;--bg:#fff9fb;--card:#fff;--line:#f3dce7;--soft:#fff0f6}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+a{text-decoration:none;color:inherit}button,input,textarea{font:inherit}
+.container{width:min(1120px,90%);margin:auto}
+header{position:fixed;z-index:1000;top:0;width:100%;background:#fff9fbdd;backdrop-filter:blur(16px);border-bottom:1px solid #f4e2eb}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.logo{font:800 25px 'Plus Jakarta Sans';letter-spacing:1px}.logo span{color:var(--pink)}
+.nav-links{display:flex;gap:25px;list-style:none}.nav-links a{font-size:14px;color:var(--muted);transition:.25s}.nav-links a:hover{color:var(--pink)}
+.menu-btn{display:none;border:0;background:none;color:var(--pink2);font-size:27px;cursor:pointer}
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:115px 0 70px}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(2px)}
+.hero:before{width:440px;height:440px;background:#ffd6e7;opacity:.55;right:-110px;top:100px}
+.hero:after{width:260px;height:260px;background:#fbe4f0;left:-130px;bottom:20px}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center}
+.pill{display:inline-block;padding:9px 16px;border:1px solid #f1bfd4;border-radius:30px;background:#fff0f6;color:#b84379;font-size:12px;font-weight:700;letter-spacing:.5px;margin-bottom:24px}
+h1{font:800 clamp(48px,7vw,82px)/1.08 'Plus Jakarta Sans';letter-spacing:-3px}
+.gradient{background:linear-gradient(100deg,#e85b98,#a74bc0);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero h2{font-size:clamp(20px,3vw,27px);margin-top:18px;color:#654b5c}
+.hero p{max-width:590px;color:var(--muted);line-height:1.85;margin-top:20px}
+.actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:10px;font-weight:700;border:1px solid var(--pink);transition:.25s;cursor:pointer}
+.btn-primary{background:linear-gradient(100deg,var(--pink),var(--pink2));color:#fff;box-shadow:0 9px 22px #e85b982e}
+.btn-light{background:white;color:var(--pink2)}.btn:hover{transform:translateY(-4px);box-shadow:0 12px 25px #d75a9335}
+.hero-art{position:relative;max-width:510px;margin:auto;animation:float 5s ease-in-out infinite}
+.hero-art img{width:100%;height:390px;object-fit:cover;object-position:center;border-radius:30px;display:block;box-shadow:0 25px 65px #172e6728;border:7px solid white}
+.float-chip{position:absolute;background:#fff;padding:12px 16px;border-radius:13px;box-shadow:0 12px 30px #8e52651c;font-weight:700;color:#9d4770}
+.chip-one{left:-25px;top:12%}.chip-two{right:-20px;bottom:12%}
+section{padding:94px 0}
+.section-title{text-align:center;font:800 clamp(30px,4vw,42px) 'Plus Jakarta Sans';letter-spacing:-1px}
+.section-sub{text-align:center;color:var(--muted);margin:12px 0 46px}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:stretch}
+.panel,.stat,.skill,.project,.education,.contact-form{background:var(--card);border:1px solid var(--line);border-radius:19px;box-shadow:0 10px 35px #a34e7410}
+.panel{padding:32px}.panel h3{font:700 23px 'Plus Jakarta Sans';margin-bottom:15px}.panel p{color:var(--muted);line-height:1.9;font-size:15px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:15px}.stat{padding:24px;text-align:center;display:grid;place-content:center}
+.stat strong{font:800 30px 'Plus Jakarta Sans';color:var(--pink)}.stat span{font-size:12px;color:var(--muted);margin-top:7px}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.skill{padding:25px 18px;text-align:center;transition:.3s}.skill:hover,.project:hover{transform:translateY(-7px);border-color:#e9a4c2;box-shadow:0 17px 35px #b64f7b16}
+.skill-icon{font-size:37px;margin-bottom:12px}.skill h3{font:700 17px 'Plus Jakarta Sans';margin-bottom:7px}.skill p{font-size:12px;color:var(--muted)}
+.track{height:7px;border-radius:20px;background:#f8e8ef;margin-top:17px;overflow:hidden}.track span{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#f17cac,#b74f9a);transition:width 1.4s ease}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.project{overflow:hidden;transition:.3s}.project img{width:100%;height:205px;display:block;object-fit:cover;background:#fdeaf2;transition:transform .4s}
+.project:hover img{transform:scale(1.04)}.project-body{padding:21px}.project-body h3{font:700 18px 'Plus Jakarta Sans';margin-bottom:9px}
+.project-body p{font-size:13px;color:var(--muted);line-height:1.7}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}.tags span{background:#fff0f6;color:#a84676;border-radius:30px;padding:6px 10px;font-size:11px;font-weight:700}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.gallery img{width:100%;height:230px;object-fit:cover;border-radius:18px;border:5px solid white;box-shadow:0 12px 30px #a34e7415;transition:.3s}.gallery img:hover{transform:translateY(-6px)}
+.education{max-width:700px;margin:auto;padding:30px;border-left:4px solid var(--pink)}.education small{color:var(--pink2);font-weight:700;letter-spacing:1px}
+.education h3{font:700 22px 'Plus Jakarta Sans';margin:10px 0}.education p{color:var(--muted);line-height:1.8}
+.contact-form{max-width:680px;margin:auto;padding:30px}.contact-form input,.contact-form textarea{width:100%;padding:15px 16px;margin-bottom:14px;border:1px solid var(--line);border-radius:10px;background:#fffafd;color:var(--ink);outline:none}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px #e85b9815}
+.contact-form textarea{min-height:135px;resize:vertical}.contact-form button{width:100%}
+.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:13px}
+footer{text-align:center;padding:30px 15px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}footer strong{color:var(--pink2)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}.reveal.show{opacity:1;transform:none}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+@media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:45px}.hero-art{max-width:470px}.about-grid{grid-template-columns:1fr}.skills{grid-template-columns:repeat(2,1fr)}.projects{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.menu-btn{display:block}.nav-links{display:none;position:absolute;top:76px;left:0;width:100%;padding:12px 5%;background:#fff9fb;flex-direction:column;gap:0;border-bottom:1px solid var(--line)}.nav-links.active{display:flex}.nav-links a{display:block;padding:14px 0}.hero{padding-top:125px}.hero-grid{gap:35px}h1{font-size:49px;letter-spacing:-2px}.hero-art img{height:290px}.chip-one{left:-8px}.chip-two{right:-8px}.skills,.projects,.gallery{grid-template-columns:1fr}section{padding:75px 0}.panel,.contact-form{padding:23px}.gallery img{height:210px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><nav class="container">
+<a class="logo" href="#home">DIVYANKA<span>.</span></a>
+<button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+<ul class="nav-links" id="navLinks">
+<li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li>
+</ul></nav></header>
+<main>
+<section class="hero" id="home"><div class="container hero-grid">
+<div class="reveal show">
+<span class="pill">✦ WELCOME TO MY PORTFOLIO</span>
+<h1>Hi, I'm<br><span class="gradient">Divyanka</span></h1>
+<h2>I'm a <span class="gradient" id="typing">Programmer</span></h2>
+<p>I'm a passionate Programmer &amp; Web Developer who loves turning creative ideas into beautiful, responsive digital experiences. Explore my skills, projects and learning journey.</p>
+<div class="actions"><a class="btn btn-primary" href="#projects">Explore My Work ↗</a><a class="btn btn-light" href="#contact">Contact Me</a></div>
+</div>
+<div class="hero-art">
+<img src="assets/programming-hero.png" alt="Abstract programming code and digital network artwork">
+<div class="float-chip chip-one">💗 Creative thinker</div><div class="float-chip chip-two">💻 Coding with passion</div>
+</div>
+</div></section>
+
+<section id="about"><div class="container reveal">
+<h2 class="section-title">About <span class="gradient">Me</span></h2><p class="section-sub">A little introduction about me</p>
+<div class="about-grid">
+<article class="panel"><h3>Hello, I'm Divyanka! 👩‍💻</h3><p>I'm a Programmer and Web Developer interested in building websites, exploring technology and solving problems through code. I enjoy learning new tools, experimenting with ideas and improving my skills one project at a time.<br><br>My goal is to grow as a developer and create useful, accessible and beautiful digital experiences.</p></article>
+<div class="stats"><div class="stat"><strong>04</strong><span>Core technologies</span></div><div class="stat"><strong>∞</strong><span>Curiosity to learn</span></div><div class="stat"><strong>Web</strong><span>Development interest</span></div><div class="stat"><strong>💗</strong><span>Passion for coding</span></div></div>
+</div></div></section>
+
+<section id="skills"><div class="container reveal">
+<h2 class="section-title">My <span class="gradient">Skills</span></h2><p class="section-sub">Technologies I'm learning and working with</p>
+<div class="skills">
+<div class="skill"><div class="skill-icon">🌐</div><h3>HTML</h3><p>Semantic page structure</p><div class="track"><span data-width="90%"></span></div></div>
+<div class="skill"><div class="skill-icon">🎨</div><h3>CSS</h3><p>Responsive styling</p><div class="track"><span data-width="85%"></span></div></div>
+<div class="skill"><div class="skill-icon">⚡</div><h3>JavaScript</h3><p>Interactive experiences</p><div class="track"><span data-width="75%"></span></div></div>
+<div class="skill"><div class="skill-icon">🐍</div><h3>Python</h3><p>Programming fundamentals</p><div class="track"><span data-width="70%"></span></div></div>
+</div><p class="note" style="text-align:center">Skill bar values are sample display levels. Edit them to reflect your actual experience.</p>
+</div></section>
+
+<section id="projects"><div class="container reveal">
+<h2 class="section-title">Featured <span class="gradient">Projects</span></h2><p class="section-sub">A few example projects and concepts</p>
+<div class="projects">
+<article class="project"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Website design and development workspace" loading="lazy"><div class="project-body"><h3>Personal Portfolio</h3><p>A clean, responsive portfolio to introduce a developer, highlight skills and share selected work.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div></article>
+<article class="project"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Online shopping and ecommerce concept" loading="lazy"><div class="project-body"><h3>Online Store UI</h3><p>A friendly storefront concept with product cards, a clear layout and a polished shopping experience.</p><div class="tags"><span>HTML</span><span>CSS</span><span>Responsive</span></div></div></article>
+<article class="project"><img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Programming code on a computer screen" loading="lazy"><div class="project-body"><h3>Python Data Dashboard</h3><p>A sample analytics dashboard concept for presenting activity and simple data insights.</p><div class="tags"><span>Python</span><span>Data</span><span>Dashboard</span></div></div></article>
+</div><p class="note" style="text-align:center">These are sample project concepts. Replace them with your completed projects and live links.</p>
+</div></section>
+
+<section id="gallery"><div class="container reveal">
+<h2 class="section-title">Programming <span class="gradient">Gallery</span></h2><p class="section-sub">A visual look into coding, technology and creativity</p>
+<div class="gallery">
+<img src="assets/programming-hero.png" alt="Programming code and glowing digital network" loading="lazy">
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Computer circuit board technology" loading="lazy">
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Laptop and web development workspace" loading="lazy">
+</div>
+</div></section>
+
+<section id="education"><div class="container reveal">
+<h2 class="section-title">My <span class="gradient">Education</span></h2><p class="section-sub">My learning journey</p>
+<div class="education"><small>EDUCATION</small><h3>Academic Journey</h3><p>Add your school or college name, course, field of study and graduation year here. You can also include relevant certifications and coding courses.</p></div>
+</div></section>
+
+<section id="contact"><div class="container reveal">
+<h2 class="section-title">Let's <span class="gradient">Connect</span></h2><p class="section-sub">Have a project idea or want to say hello?</p>
+<form class="contact-form" id="contactForm">
+<input id="name" type="text" placeholder="Your name" required>
+<input id="email" type="email" placeholder="Your email" required>
+<input id="subject" type="text" placeholder="Subject" required>
+<textarea id="message" placeholder="Write your message..." required></textarea>
+<button class="btn btn-primary" type="submit">Send Message ↗</button>
+<p class="note">The form opens your email app. Replace the placeholder email in the JavaScript with Divyanka's real email address.</p>
+</form></div></section>
+</main>
+<footer>© <span id="year"></span> <strong>DIVYANKA</strong>. Made with 💗 and code.</footer>
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('active');menuBtn.textContent=open?'✕':'☰';menuBtn.setAttribute('aria-expanded',String(open));});
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('active');menuBtn.textContent='☰';menuBtn.setAttribute('aria-expanded','false');}));
+
+const words=['Programmer','Web Developer','Creative Thinker','Tech Enthusiast'];
+let wi=0,ci=0,erase=false;
+function type(){
+ const el=document.getElementById('typing'),word=words[wi];
+ el.textContent=word.slice(0,ci);
+ if(!erase&&ci<word.length){ci++;setTimeout(type,95);}
+ else if(erase&&ci>0){ci--;setTimeout(type,48);}
+ else{erase=!erase;if(!erase)wi=(wi+1)%words.length;setTimeout(type,erase?1150:280);}
+}
+type();
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('show');
+   entry.target.querySelectorAll('.track span').forEach(bar=>bar.style.width=bar.dataset.width);
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+document.querySelectorAll('.reveal:not(.show)').forEach(el=>observer.observe(el));
+
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('contactForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const receiver='your-email@example.com'; // Replace with Divyanka's real email
+ const name=document.getElementById('name').value.trim();
+ const email=document.getElementById('email').value.trim();
+ const subject=document.getElementById('subject').value.trim();
+ const message=document.getElementById('message').value.trim();
+ if(!name||!email||!subject||!message){alert('Please fill in every field.');return;}
+ const body=`Name: ${name}\nEmail: ${email}\n\n${message}`;
+ window.location.href=`mailto:${receiver}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+});
+</script>
+</body>
+</html>
